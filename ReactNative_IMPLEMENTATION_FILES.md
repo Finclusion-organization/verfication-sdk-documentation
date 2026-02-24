@@ -28,7 +28,7 @@ YourProject/
 ```typescript
 /**
  * Utility to load React Native SDK bundle
- * 
+ *
  * This file provides CDN URLs for the SDK bundle and CSS.
  */
 
@@ -38,7 +38,7 @@ YourProject/
 export const getSDKBundleURL = (): string => {
   // This URL should match the version specified in package.json
   // Update the version number to match your installed SDK version
-  return 'https://unpkg.com/@finclusionaibuild/liveness-sdk@1.0.3/dist/index.esm.js';
+  return "https://unpkg.com/@finclusionaibuild/liveness-sdk@1.0.3/dist/index.esm.js";
 };
 
 /**
@@ -47,7 +47,7 @@ export const getSDKBundleURL = (): string => {
 export const getSDKCSSURL = (): string => {
   // This URL should match the version specified in package.json
   // Update the version number to match your installed SDK version
-  return 'https://unpkg.com/@finclusionaibuild/liveness-sdk@1.0.3/dist/styles.css';
+  return "https://unpkg.com/@finclusionaibuild/liveness-sdk@1.0.3/dist/styles.css";
 };
 
 /**
@@ -55,7 +55,7 @@ export const getSDKCSSURL = (): string => {
  * This is kept for compatibility with localServer.ts
  */
 export const getRNBundleContent = (): string => {
-  return '';
+  return "";
 };
 
 /**
@@ -63,7 +63,7 @@ export const getRNBundleContent = (): string => {
  * This is kept for compatibility with htmlTemplate.ts
  */
 export const getSDKCSSContent = (): string => {
-  return '';
+  return "";
 };
 ```
 
@@ -81,12 +81,12 @@ export const getSDKCSSContent = (): string => {
 /**
  * HTTP Server for serving HTML content to WebView
  * Android WebView requires HTTPS/localhost for getUserMedia to work
- * 
+ *
  * SOLUTION: Use expo-http-server to serve HTML over HTTP
  */
 
-import * as HttpServer from 'expo-http-server';
-import { Platform } from 'react-native';
+import * as HttpServer from "expo-http-server";
+import { Platform } from "react-native";
 
 let serverStarted = false;
 let serverPort = 8765;
@@ -100,22 +100,22 @@ export async function startLocalServer(htmlContent: string): Promise<string> {
     // Setup HTTP server if not already started
     if (!serverStarted) {
       HttpServer.setup(serverPort, (event: any) => {
-        if (event.status === 'ERROR') {
-          console.error('❌ HTTP server error:', event);
+        if (event.status === "ERROR") {
+          console.error("❌ HTTP server error:", event);
         } else {
-          console.log('✅ HTTP server status:', event.status);
+          console.log("✅ HTTP server status:", event.status);
         }
       });
 
       // Route to serve HTML content
-      HttpServer.route('/liveness.html', 'GET', async (request: any) => {
-        console.log('📥 HTTP request received for /liveness.html');
+      HttpServer.route("/liveness.html", "GET", async (request: any) => {
+        console.log("📥 HTTP request received for /liveness.html");
         return {
           statusCode: 200,
-          contentType: 'text/html; charset=utf-8',
+          contentType: "text/html; charset=utf-8",
           headers: {
-            'Access-Control-Allow-Origin': '*',
-            'Cache-Control': 'no-cache',
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-cache",
           },
           body: htmlContent,
         };
@@ -127,14 +127,14 @@ export async function startLocalServer(htmlContent: string): Promise<string> {
       console.log(`✅ HTTP server started on port ${serverPort}`);
     } else {
       // Server already running, update the route
-      HttpServer.route('/liveness.html', 'GET', async (request: any) => {
-        console.log('📥 HTTP request received for /liveness.html');
+      HttpServer.route("/liveness.html", "GET", async (request: any) => {
+        console.log("📥 HTTP request received for /liveness.html");
         return {
           statusCode: 200,
-          contentType: 'text/html; charset=utf-8',
+          contentType: "text/html; charset=utf-8",
           headers: {
-            'Access-Control-Allow-Origin': '*',
-            'Cache-Control': 'no-cache',
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-cache",
           },
           body: htmlContent,
         };
@@ -143,10 +143,10 @@ export async function startLocalServer(htmlContent: string): Promise<string> {
 
     // Return HTTP URL
     const httpUrl = `http://localhost:${serverPort}/liveness.html`;
-    console.log('🌐 Serving HTML at:', httpUrl);
+    console.log("🌐 Serving HTML at:", httpUrl);
     return httpUrl;
   } catch (error) {
-    console.error('❌ Failed to start HTTP server:', error);
+    console.error("❌ Failed to start HTTP server:", error);
     throw error;
   }
 }
@@ -158,7 +158,7 @@ export async function startLocalServer(htmlContent: string): Promise<string> {
 export function getSDKBundleURL(): string {
   // For CDN approach, return empty string
   // The HTML template will load from CDN directly
-  return '';
+  return "";
 }
 
 /**
@@ -169,9 +169,9 @@ export function stopLocalServer() {
     try {
       HttpServer.stop();
       serverStarted = false;
-      console.log('🛑 HTTP server stopped');
+      console.log("🛑 HTTP server stopped");
     } catch (error) {
-      console.error('Failed to stop HTTP server:', error);
+      console.error("Failed to stop HTTP server:", error);
     }
   }
 }
@@ -190,11 +190,11 @@ export function stopLocalServer() {
 ```typescript
 /**
  * HTML Template for embedding @finclusion/liveness-sdk in WebView
- * 
+ *
  * This template loads React, ReactDOM, React Query, and the SDK from CDN
  */
 
-import { getSDKBundleURL, getSDKCSSURL } from './bundleLoader';
+import { getSDKBundleURL, getSDKCSSURL } from "./bundleLoader";
 
 export interface LivenessConfig {
   apiBaseUrl: string;
@@ -209,8 +209,10 @@ export const getLivenessHTML = (config: LivenessConfig): string => {
   const { apiBaseUrl, token, endpoints } = config;
 
   // Get SDK URLs (using installed package version via CDN)
-  const sdkBundleURL = 'https://unpkg.com/@finclusionaibuild/liveness-sdk@1.0.3/dist/index.esm.js';
-  const sdkCSSURL = 'https://unpkg.com/@finclusionaibuild/liveness-sdk@1.0.3/dist/styles.css';
+  const sdkBundleURL =
+    "https://unpkg.com/@finclusionaibuild/liveness-sdk@1.0.3/dist/index.esm.js";
+  const sdkCSSURL =
+    "https://unpkg.com/@finclusionaibuild/liveness-sdk@1.0.3/dist/styles.css";
 
   return `
 <!DOCTYPE html>
@@ -1040,7 +1042,7 @@ export const LivenessWebView: React.FC<LivenessWebViewProps> = ({
   const handleMessage = (event: WebViewMessageEvent) => {
     try {
       const data = JSON.parse(event.nativeEvent.data);
-      
+
       switch (data.type) {
         case 'WEBVIEW_READY':
           console.log('WebView ready');
@@ -1117,13 +1119,13 @@ export const LivenessWebView: React.FC<LivenessWebViewProps> = ({
     try {
       setRequestingPermissions(true);
       setError(null);
-      
+
       const { status: cameraStatus } = await Camera.requestCameraPermissionsAsync();
       const { status: microphoneStatus } = await Camera.requestMicrophonePermissionsAsync();
-      
+
       console.log('Camera permission status:', cameraStatus);
       console.log('Microphone permission status:', microphoneStatus);
-      
+
       if (cameraStatus === 'granted' && microphoneStatus === 'granted') {
         setPermissionsGranted(true);
         setRequestingPermissions(false);
@@ -1132,11 +1134,11 @@ export const LivenessWebView: React.FC<LivenessWebViewProps> = ({
         const missingPermissions = [];
         if (cameraStatus !== 'granted') missingPermissions.push('camera');
         if (microphoneStatus !== 'granted') missingPermissions.push('microphone');
-        
+
         setError(`Please grant ${missingPermissions.join(' and ')} permissions in Settings.`);
         setRequestingPermissions(false);
         setLoading(false);
-        
+
         Alert.alert(
           'Permissions Required',
           `This app needs ${missingPermissions.join(' and ')} permissions to work.`,
@@ -1157,7 +1159,7 @@ export const LivenessWebView: React.FC<LivenessWebViewProps> = ({
   useEffect(() => {
     const createHtmlServer = async () => {
       if (!permissionsGranted) return;
-      
+
       try {
         const htmlContent = getLivenessHTML(config);
         const httpUrl = await startLocalServer(htmlContent);
@@ -1345,8 +1347,8 @@ export const LivenessScreen: React.FC = () => {
     apiBaseUrl: "https://your-api-url.com", // Replace with your API base URL
     token: "your-api-token", // Replace with your API token
     endpoints: {
-      createSession: "/api/liveliness",
-      verify: "/api/liveliness/{sessionId}",
+      createSession: "/ext-verification?appCode={yourAppCode}&email={email}",
+      verify: "/ext-verification/{sessionId}?appCode={yourAppCode}&email={email}"
     },
   };
 
@@ -1549,6 +1551,7 @@ const styles = StyleSheet.create({
 3. **API Configuration**: Update the `config` object in `LivenessScreen.tsx` with your actual API URL and token.
 
 4. **Dependencies**: Make sure you have installed all required dependencies:
+
    ```bash
    npm install @finclusionaibuild/liveness-sdk @tanstack/react-query expo-camera expo-http-server react-native-webview
    ```

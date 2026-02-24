@@ -369,8 +369,8 @@ const MyExistingScreen = () => {
             apiBaseUrl: "https://your-api-url.com",
             token: "your-api-token",
             endpoints: {
-              createSession: "/api/liveliness",
-              verify: "/api/liveliness/{sessionId}"
+              createSession: "/ext-verification?appCode={yourAppCode}&email={email}",
+              verify: "/ext-verification/{sessionId}?appCode={yourAppCode}&email={email}"
             }
           }}
           onComplete={(data) => {
@@ -426,8 +426,8 @@ const MyScreen = () => {
             apiBaseUrl: "https://your-api-url.com",
             token: "your-api-token",
             endpoints: {
-              createSession: "/api/liveliness",
-              verify: "/api/liveliness/{sessionId}"
+              createSession: "/ext-verification?appCode={yourAppCode}&email={email}",
+              verify: "/ext-verification/{sessionId}?appCode={yourAppCode}&email={email}"
             }
           }}
           onComplete={(data) => {
@@ -465,8 +465,8 @@ const MyScreen = () => {
     apiBaseUrl: apiBaseUrl || 'https://your-api-url.com',
     token: token, // Use your existing token
     endpoints: {
-      createSession: '/api/liveliness',
-      verify: '/api/liveliness/{sessionId}',
+      createSession: "/ext-verification?appCode={yourAppCode}&email={email}",
+              verify: "/ext-verification/{sessionId}?appCode={yourAppCode}&email={email}",
     },
   };
 

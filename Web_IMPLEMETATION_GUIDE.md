@@ -67,8 +67,9 @@ function App() {
     apiBaseUrl: "https://api.example.com",
     getAuthToken: () => localStorage.getItem("authToken"),
     endpoints: {
-      createSession: "/api/liveliness",
-      verify: "/api/liveliness/{sessionId}",
+      createSession: "/ext-verification?appCode={yourAppCode}&email={email}",
+      verify:
+        "/ext-verification/{sessionId}?appCode={yourAppCode}&email={email}",
     },
   };
 
@@ -173,8 +174,9 @@ function ErrorHandlingExample() {
     apiBaseUrl: "https://api.example.com",
     getAuthToken: () => localStorage.getItem("authToken"),
     endpoints: {
-      createSession: "/api/liveliness",
-      verify: "/api/liveliness/{sessionId}",
+      createSession: "/ext-verification?appCode={yourAppCode}&email={email}",
+      verify:
+        "/ext-verification/{sessionId}?appCode={yourAppCode}&email={email}",
     },
   };
 
@@ -351,5 +353,4 @@ const config: LivenessConfig = {
 
 ## React Native Usage (WebView)
 
-see [ReactNative_IMPLEMENTATION_GUIDE.md](/ReactNative_IMPLEMENTATION_GUIDE.md)\
-see [ReactNative_IMPLEMENTATION_FILES.md](/ReactNative_IMPLEMENTATION_FILES.md)
+see [ReactNative_IMPLEMENTATION_GUIDE.md](https://github.com/Finclusion-organization/verfication-sdk-documentation/blob/main/ReactNative_IMPLEMENTATION_GUIDE.md)\
